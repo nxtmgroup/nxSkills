@@ -1,0 +1,29 @@
+# Po wypchnięciu tagu (np. development-notes-v1.0.0) buduje paczki .zip
+# i dołącza je do wydania na GitHubie.
+name: Wydanie paczek
+
+on:
+  push:
+    tags:
+      - "*-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Zbuduj paczki
+        run: python tools/build_zips.py
+      - name: Dołącz paczki do wydania
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true
