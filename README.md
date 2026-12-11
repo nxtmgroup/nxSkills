@@ -9,6 +9,7 @@ Skill to folder z plikiem `SKILL.md`, czyli instrukcją napisaną zwykłym tekst
 | Skill | Co robi | Wersja |
 |---|---|---|
 | [development-notes](skills/development-notes/) | Zapisuje w folderze projektu historię decyzji, rozważane opcje i ustalenia z rozmowy, a w tle buduje know-how o firmie | 1.0.0 |
+| [vocabulary-audit](skills/vocabulary-audit/) | Weryfikuje i ujednolica słownictwo w kodzie lub dokumentach na podstawie uznanego słownika języka | 1.0.0 |
 
 Kolejne będą dochodzić. Zmiany opisuje [CHANGELOG.md](CHANGELOG.md).
 
